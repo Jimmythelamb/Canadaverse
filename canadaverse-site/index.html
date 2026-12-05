@@ -23,19 +23,19 @@
 <link rel="canonical" href="https://canadaverse.live/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍁</text></svg>">
 <style>
-:root{--red:#c8102e;--red2:#e63946;--ink:#0b1026;--ink2:#151b3d;--cream:#fdf8f3;--text:#2a2a35;--muted:#6b6b7b;--green:#1f7a3a}
+:root{--red:#c8102e;--red2:#e63946;--ink:#0b1026;--ink2:#151b3d;--cream:#fdf8f3;--text:#2a2a35;--muted:#6b6b7b;--green:#1f7a3a;--ticker-h:38px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--cream);line-height:1.6}
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-nav{position:absolute;top:0;left:0;right:0;z-index:5}
+nav{position:absolute;top:var(--ticker-h);left:0;right:0;z-index:5}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:22px}
 .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:1.2rem;text-decoration:none;letter-spacing:.3px}
 .navlinks{display:flex;gap:26px}
 .navlinks a{color:#d9dcf0;text-decoration:none;font-size:.95rem}
 .navlinks a:hover{color:#fff}
-.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 70% 30%,#2b1a4a 0%,var(--ink2) 40%,var(--ink) 100%);padding:150px 0 120px;text-align:center}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 70% 30%,#2b1a4a 0%,var(--ink2) 40%,var(--ink) 100%);padding:96px 0 40px;text-align:center}
 .stars,.stars2{position:absolute;inset:0;background-repeat:repeat;pointer-events:none}
 .stars{background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 120px 80px,#fff,transparent),radial-gradient(1.5px 1.5px at 200px 150px,#fff,transparent),radial-gradient(1px 1px at 60px 190px,#cfd6ff,transparent),radial-gradient(1px 1px at 260px 40px,#fff,transparent);background-size:300px 220px;opacity:.7;animation:tw 6s ease-in-out infinite alternate}
 .stars2{background-image:radial-gradient(1px 1px at 50px 100px,#ffd9de,transparent),radial-gradient(2px 2px at 170px 20px,#fff,transparent),radial-gradient(1px 1px at 230px 170px,#fff,transparent);background-size:280px 260px;opacity:.5;animation:tw 9s ease-in-out infinite alternate-reverse}
@@ -101,7 +101,7 @@ h2{font-size:clamp(1.8rem,4vw,2.5rem);color:var(--ink);margin-bottom:14px;letter
 footer{background:var(--ink);color:#9aa0c3;text-align:center;padding:30px 0;font-size:.9rem}
 footer a{color:#fff;text-decoration:none}
 @media (max-width:860px){.grid4{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr;gap:32px}}
-@media (max-width:560px){.navlinks{display:none}.grid4{grid-template-columns:1fr}.hero{padding:120px 0 90px}section{padding:64px 0}.btn-ghost,.btn-outline{margin-left:0;margin-top:12px}.hero .btn,.connect .btn{width:100%;justify-content:center;max-width:320px}}
+@media (max-width:560px){.navlinks{display:none}.grid4{grid-template-columns:1fr}.hero{padding:92px 0 40px}section{padding:64px 0}.btn-ghost,.btn-outline{margin-left:0;margin-top:12px}.hero .btn,.connect .btn{width:100%;justify-content:center;max-width:320px}}
 .lesson-card{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;background:var(--cream);border:1px solid #f0e6dc;border-top:4px solid #ffc21a;border-radius:18px;overflow:hidden}
 .lesson-side,.beings-side{text-decoration:none;color:inherit;transition:background .2s}
 .lesson-side:hover,.lesson-side:focus-visible,.beings-side:hover,.beings-side:focus-visible{background:rgba(255,194,26,.14)}
@@ -124,6 +124,81 @@ footer a{color:#fff;text-decoration:none}
 @media (max-width:560px){.grid4{display:flex;flex-direction:column}.grid4>.card:nth-child(1){order:1}.grid4>.card:nth-child(2){order:2}.grid4>.lesson-card{order:3}.grid4>.card:nth-child(3){order:4}.grid4>.card:nth-child(4){order:5}}
 @media (max-width:420px){.lesson-side{padding:18px 16px}.lesson-arrow{width:52px;height:26px}.lesson-btn{padding:11px 14px;font-size:.95rem}.lesson-cta{gap:8px}}
 @media (prefers-reduced-motion:reduce){.lesson-side,.beings-side{transition:none}.lesson-arrow{animation:none}}
+
+.cv-ticker{position:sticky;top:0;z-index:8;height:var(--ticker-h);background:#0B1026;color:#e3e6f7;border-bottom:1px solid rgba(255,255,255,.12);overflow:hidden;font-size:.78rem;font-weight:600;letter-spacing:.01em}
+.cv-ticker-viewport{height:100%;overflow:hidden}
+.cv-ticker-track{display:flex;align-items:center;gap:28px;width:max-content;height:100%;padding:0 24px;white-space:nowrap;animation:cv-ticker 42s linear infinite}
+.cv-ticker-track:hover{animation-play-state:paused}
+@keyframes cv-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.cv-tick{display:inline-flex;align-items:baseline;gap:7px}
+.cv-tick .sym{color:#ffb3bd;font-weight:700;letter-spacing:.04em}
+.cv-tick .px{color:#fff;font-variant-numeric:tabular-nums}
+.cv-tick .ccy{color:#9aa0c3;font-size:.7rem;font-weight:600}
+.cv-tick .up{color:#3ddc84}
+.cv-tick .down{color:#ff6b7a}
+.cv-tick .flat{color:#9aa0c3}
+.cv-ticker a.cv-src{color:#9aa0c3;text-decoration:none;font-weight:600;font-size:.7rem}
+.cv-ticker a.cv-src:hover{color:#fff}
+@media (prefers-reduced-motion:reduce){
+  .cv-ticker-track{animation:none;flex-wrap:wrap;width:auto;height:auto;justify-content:center;white-space:normal;padding:6px 16px;gap:12px 22px}
+  .cv-ticker,.cv-ticker-viewport{height:auto;min-height:var(--ticker-h)}
+}
+.hero-stage{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:16px 18px;margin:0;width:100%;text-align:left}
+.hero-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.hero-col-center{align-items:center;text-align:center;width:min(320px,32vw);max-width:340px;margin-top:clamp(60px,15vh,160px)}
+.hero-col-center .logo-card{margin:0 0 8px;padding:10px 14px;width:100%;box-sizing:border-box}
+.hero-col-center .logo-card img{width:100%;height:auto}
+.hero-col-center .logo-card canvas{left:14px;top:10px;width:calc(100% - 28px);height:calc(100% - 20px)}
+.hero-copy{width:100%;text-align:center}
+.hero-copy .eyebrow{letter-spacing:2.2px;font-size:.62rem;margin:0 0 4px}
+.hero-copy h1{font-size:clamp(1.65rem,2.6vw,2.25rem);letter-spacing:-.6px;line-height:1.05;margin:0}
+.hero-copy .tagline{font-size:clamp(.86rem,1.4vw,1.02rem);margin:6px auto 10px;max-width:100%;line-height:1.35}
+.hero-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hero-actions .btn{padding:8px 16px;font-size:.88rem;margin:0}
+.hero-actions .btn-ghost{margin-left:0}
+.news-box,.weather-box{background:rgba(11,16,38,.58);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 12px 8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.news-box h3,.weather-box h3{font-size:.7rem;letter-spacing:1.6px;text-transform:uppercase;color:#ffb3bd;font-weight:700;margin:0 0 8px}
+.news-list{display:flex;flex-direction:column;gap:8px}
+.news-card{display:block;color:#fff;text-decoration:none;border-radius:10px;min-width:0}
+.news-card:hover .news-title,.news-card:focus-visible .news-title{color:#ffd9de}
+.news-card:focus-visible{outline:2px solid #ffb3bd;outline-offset:2px}
+.news-card-lead .news-thumb{aspect-ratio:16/9;border-radius:10px}
+.news-card-lead .news-title{font-size:.84rem;line-height:1.28;font-weight:700;margin:6px 0 2px}
+.news-card-row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:center}
+.news-card-row .news-thumb{width:72px;height:56px;border-radius:8px}
+.news-card-row .news-title{font-size:.76rem;line-height:1.25;font-weight:600;margin:0 0 2px}
+.news-title{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.news-card-row .news-title{-webkit-line-clamp:2}
+.news-byline{font-size:.62rem;font-weight:600;color:#9aa0c3;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.news-thumb{position:relative;background:radial-gradient(ellipse at 30% 20%,#2b1a4a,#0B1026 72%);overflow:hidden}
+.news-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.news-thumb .ph{position:absolute;inset:0;display:grid;place-items:center;color:#e63946;pointer-events:none}
+.news-thumb .ph svg{width:38%;height:38%;filter:drop-shadow(0 0 8px rgba(230,57,70,.45))}
+.news-thumb.has-img .ph{display:none}
+.news-box .news-loading,.news-box .news-error{color:#c8cce6;font-size:.8rem;padding:2px 0;margin:0}
+.news-box .more,.news-sources{margin:8px 0 0;font-size:.7rem;color:#9aa0c3}
+.news-box .more a,.news-sources a{color:#ffb3bd;text-decoration:none;font-weight:600}
+.news-box .more a:hover,.news-sources a:hover{color:#fff}
+.weather-box{justify-self:stretch;min-width:0}
+.weather-box .w-place{color:#e3e6f7;font-size:.8rem;font-weight:600;margin:0}
+.weather-box .w-temp{font-size:2.15rem;font-weight:900;line-height:1;color:#fff;letter-spacing:-1px;margin:6px 0 2px}
+.weather-box .w-cond{color:#d9dcf0;font-size:.9rem;margin:0}
+.weather-box .w-hl{color:#9aa0c3;font-size:.8rem;margin:6px 0 0}
+.weather-box .w-src{display:inline-block;margin-top:8px;font-size:.7rem;color:#ffb3bd;text-decoration:none;font-weight:600}
+.weather-box .w-src:hover{color:#fff}
+@media (max-width:940px){
+  .hero-stage{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .hero-col-left,.hero-col-right{display:contents}
+  .hero-col-center{order:1;width:min(100%,400px);max-width:400px;margin-top:0}
+  .hero-col-center .logo-card{padding:12px 16px}
+  .hero-col-center .logo-card canvas{left:16px;top:12px;width:calc(100% - 32px);height:calc(100% - 24px)}
+  .hero-copy h1{font-size:clamp(1.8rem,8vw,2.4rem)}
+  .hero-copy .tagline{font-size:clamp(.95rem,3.4vw,1.1rem)}
+  .weather-box{order:2;width:min(100%,420px)}
+  #cvNewsRebel{order:3;width:100%;max-width:520px}
+  #cvNewsNs{order:4;width:100%;max-width:520px}
+  #cvNewsHive{order:5;width:100%;max-width:520px}
+}
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -131,6 +206,11 @@ footer a{color:#fff;text-decoration:none}
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="maple" viewBox="0 0 100 100"><path fill="currentColor" d="M50 4l-7 14-8-4 4 22-12-12-3 8-14-3 5 14-6 3 21 17-3 9 21-4v28h4V70l21 4-3-9 21-17-6-3 5-14-14 3-3-8-12 12 4-22-8 4z"/></symbol></defs></svg>
 
+<div class="cv-ticker" role="region" aria-label="Markets and crypto prices">
+  <div class="cv-ticker-viewport">
+    <div class="cv-ticker-track" id="cvTickerTrack">Loading markets…</div>
+  </div>
+</div>
 <nav><div class="wrap">
   <a class="logo" href="#"><svg width="28" height="28" style="color:#e63946"><use href="#maple"/></svg>Canada-Verse</a>
   <div class="navlinks"><a href="#about">About</a><a href="#segments">Segments</a><a href="#episodes">Episodes</a><a href="#connect">Connect</a></div>
@@ -139,11 +219,47 @@ footer a{color:#fff;text-decoration:none}
 <header class="hero">
   <div class="stars"></div><div class="stars2"></div><div class="glow"></div>
   <div class="wrap">
-    <div class="logo-card" id="logoSpin"><img id="logoSpinImg" src="f00.webp" alt="Canada-Verse logo: red maple leaf with microphone" width="720" height="480" decoding="async" fetchpriority="high"></div>
-    <div class="eyebrow">A podcast from North Vancouver, BC</div>
-    <h1>Canada<span>-</span>Verse</h1>
-    <p class="tagline">Open ideas. Free minds. A better humanity.</p>
-    <a class="btn btn-red" href="#episodes">▶ Listen</a><a class="btn btn-ghost" href="https://x.com/JimmyHLamb" target="_blank" rel="noopener">Follow on X</a>
+    <div class="hero-stage">
+      <div class="hero-col hero-col-left">
+        <section class="news-box" id="cvNewsRebel" aria-label="Rebel News">
+          <h3>Rebel News</h3>
+          <div class="news-list"><p class="news-loading">Loading headlines…</p></div>
+          <p class="more"></p>
+        </section>
+        <section class="news-box" id="cvNewsNs" aria-label="North Shore News">
+          <h3>North Shore News</h3>
+          <div class="news-list"><p class="news-loading">Loading headlines…</p></div>
+          <p class="more"></p>
+        </section>
+      </div>
+      <div class="hero-col hero-col-center">
+        <div class="logo-card" id="logoSpin"><img id="logoSpinImg" src="f00.webp" alt="Canada-Verse logo: red maple leaf with microphone" width="720" height="480" decoding="async" fetchpriority="high"></div>
+        <div class="hero-copy">
+          <div class="eyebrow">A podcast from North Vancouver, BC</div>
+          <h1>Canada<span>-</span>Verse</h1>
+          <p class="tagline">Open ideas. Free minds. A better humanity.</p>
+          <div class="hero-actions">
+            <a class="btn btn-red" href="#episodes">▶ Listen</a>
+            <a class="btn btn-ghost" href="https://x.com/JimmyHLamb" target="_blank" rel="noopener">Follow on X</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-col hero-col-right">
+        <section class="weather-box" id="cvWeather" aria-label="North Vancouver weather">
+          <h3>Weather</h3>
+          <p class="w-place">North Vancouver</p>
+          <p class="w-temp">–</p>
+          <p class="w-cond">Loading…</p>
+          <p class="w-hl"></p>
+          <a class="w-src" href="https://open-meteo.com/" target="_blank" rel="noopener">Data: Open-Meteo</a>
+        </section>
+        <section class="news-box" id="cvNewsHive" aria-label="Daily Hive Vancouver">
+          <h3>Daily Hive Vancouver</h3>
+          <div class="news-list"><p class="news-loading">Loading headlines…</p></div>
+          <p class="more"></p>
+        </section>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -287,6 +403,197 @@ fetch('/.netlify/functions/latest-videos').then(function(r){return r.ok?r.json()
 if(!v||!v.length)return;box.innerHTML='';v.forEach(function(x){var a=document.createElement('a');a.className='vid';a.target='_blank';a.rel='noopener';
 a.href='https://www.youtube.com/watch?v='+x.id;var d=document.createElement('div');d.className='th';var i=document.createElement('img');i.src='https://i.ytimg.com/vi/'+x.id+'/hqdefault.jpg';i.alt='';i.loading='lazy';d.appendChild(i);
 var p=document.createElement('p');p.textContent=x.title;a.appendChild(d);a.appendChild(p);box.appendChild(a);});}).catch(function(){});})();
+</script>
+
+<script>
+/* Weather (Open-Meteo), markets ticker (Yahoo via Netlify + CoinGecko), news boxes (RSS via Netlify). */
+(function(){
+  var WMO={0:"Clear",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Icy fog",51:"Light drizzle",53:"Drizzle",55:"Heavy drizzle",56:"Freezing drizzle",57:"Freezing drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",66:"Freezing rain",67:"Freezing rain",71:"Light snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Light showers",81:"Showers",82:"Heavy showers",85:"Snow showers",86:"Heavy snow showers",95:"Thunderstorm",96:"Thunderstorm",99:"Thunderstorm"};
+  function wmo(code){return WMO[code]||"Conditions unavailable";}
+  function $(sel,root){return (root||document).querySelector(sel);}
+  function fmtTemp(n){return (Math.round(n*10)/10).toString().replace(/\.0$/,"")+"°";}
+
+  function loadWeather(){
+    var box=document.getElementById("cvWeather"); if(!box||!window.fetch) return;
+    var url="https://api.open-meteo.com/v1/forecast?latitude=49.32&longitude=-123.0724&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=America%2FVancouver&forecast_days=1";
+    fetch(url).then(function(r){return r.ok?r.json():null}).then(function(d){
+      if(!d||!d.current) throw new Error("weather");
+      $(".w-temp",box).textContent=fmtTemp(d.current.temperature_2m)+"C";
+      $(".w-cond",box).textContent=wmo(d.current.weather_code);
+      var hi=d.daily&&d.daily.temperature_2m_max?d.daily.temperature_2m_max[0]:null;
+      var lo=d.daily&&d.daily.temperature_2m_min?d.daily.temperature_2m_min[0]:null;
+      $(".w-hl",box).textContent=(hi!=null&&lo!=null)?("High "+fmtTemp(hi)+"C  ·  Low "+fmtTemp(lo)+"C"):"";
+    }).catch(function(){
+      $(".w-cond",box).textContent="Weather unavailable just now";
+    });
+  }
+  loadWeather();
+
+  function money(n, curr, d){
+    if(typeof n!=="number") return "–";
+    var digits = d!=null ? d : (Math.abs(n)<1 ? 4 : (Math.abs(n)<100 ? 2 : 2));
+    if(Math.abs(n)>=1000) return n.toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});
+    return n.toLocaleString("en-CA",{minimumFractionDigits:digits,maximumFractionDigits:digits});
+  }
+  function chg(pct){
+    if(typeof pct!=="number") return {cls:"flat", text:""};
+    var sign = pct>0?"+":"";
+    return {cls: pct>0?"up":(pct<0?"down":"flat"), text: sign+pct.toFixed(2)+"%"};
+  }
+  function tickEl(sym, price, curr, pct){
+    var c=chg(pct);
+    var s=document.createElement("span");
+    s.className="cv-tick";
+    s.innerHTML='<span class="sym"></span><span class="px"></span><span class="ccy"></span><span class="chg"></span>';
+    s.querySelector(".sym").textContent=sym;
+    s.querySelector(".px").textContent=price;
+    s.querySelector(".ccy").textContent=curr||"";
+    var g=s.querySelector(".chg");
+    g.className="chg "+c.cls;
+    g.textContent=c.text;
+    return s;
+  }
+  function fillTicker(nodes){
+    var track=document.getElementById("cvTickerTrack"); if(!track) return;
+    track.innerHTML="";
+    function addAll(){
+      nodes.forEach(function(n){ track.appendChild(n.cloneNode(true)); });
+    }
+    addAll();
+    var src=document.createElement("a");
+    src.className="cv-src";
+    src.href="https://www.coingecko.com/";
+    src.target="_blank"; src.rel="noopener";
+    src.textContent="Crypto: CoinGecko  ·  Indexes: Yahoo Finance";
+    track.appendChild(src);
+    // Duplicate the set so the CSS loop can scroll by exactly 50%.
+    Array.prototype.slice.call(track.children).forEach(function(ch){ track.appendChild(ch.cloneNode(true)); });
+  }
+
+  function loadTicker(){
+    var track=document.getElementById("cvTickerTrack"); if(!track||!window.fetch) return;
+    var stocksP=fetch("/.netlify/functions/markets").then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+    var cryptoP=fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,flare-networks&vs_currencies=usd&include_24hr_change=true").then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+    Promise.all([stocksP,cryptoP]).then(function(res){
+      var stocks=res[0], crypto=res[1], nodes=[];
+      if(stocks&&stocks.items){
+        stocks.items.forEach(function(it){
+          nodes.push(tickEl(it.label, money(it.price,it.currency,2), it.currency, it.changePct));
+        });
+      }
+      if(crypto){
+        var coins=[["BTC",crypto.bitcoin],["ETH",crypto.ethereum],["SOL",crypto.solana],["FLR",crypto["flare-networks"]]];
+        coins.forEach(function(pair){
+          var d=pair[1]; if(!d||typeof d.usd!=="number") return;
+          var decimals = pair[0]==="FLR" ? 6 : undefined;
+          nodes.push(tickEl(pair[0], "$"+money(d.usd, "USD", decimals), "USD", d.usd_24h_change));
+        });
+      }
+      if(!nodes.length){ if(!track.querySelector(".cv-tick")) track.textContent="Markets unavailable just now"; return; }
+      fillTicker(nodes);
+    });
+  }
+  loadTicker();
+
+  function timeAgo(pub){
+    var t=Date.parse(pub); if(!t) return "";
+    var s=Math.max(0, Math.round((Date.now()-t)/1000));
+    if(s<60) return "just now";
+    if(s<3600) return Math.floor(s/60)+"m ago";
+    if(s<86400) return Math.floor(s/3600)+"h ago";
+    var d=Math.floor(s/86400);
+    return d===1?"1d ago":d+"d ago";
+  }
+  function thumbEl(url, title){
+    var d=document.createElement("div");
+    d.className="news-thumb";
+    var ph=document.createElement("span");
+    ph.className="ph"; ph.setAttribute("aria-hidden","true");
+    ph.innerHTML='<svg width="28" height="28" aria-hidden="true"><use href="#maple"/></svg>';
+    d.appendChild(ph);
+    if(url){
+      var img=document.createElement("img");
+      img.src=url; img.alt=""; img.loading="lazy"; img.referrerPolicy="no-referrer";
+      img.onload=function(){ d.classList.add("has-img"); };
+      img.onerror=function(){ img.remove(); };
+      d.appendChild(img);
+    }
+    return d;
+  }
+  function cardEl(it, lead){
+    var a=document.createElement("a");
+    a.className="news-card "+(lead?"news-card-lead":"news-card-row");
+    a.href=it.url; a.target="_blank"; a.rel="noopener noreferrer";
+    a.appendChild(thumbEl(it.thumbnail, it.title));
+    var meta=document.createElement("div");
+    meta.className="news-meta";
+    var h=document.createElement("div");
+    h.className="news-title"; h.textContent=it.title;
+    var by=document.createElement("p");
+    by.className="news-byline";
+    var ago=timeAgo(it.published);
+    by.textContent=it.source? (ago? it.source+" · "+ago : it.source) : ago;
+    meta.appendChild(h); meta.appendChild(by);
+    a.appendChild(meta);
+    return a;
+  }
+  function renderNews(box, items, home, homeLabel, sources){
+    var list=box.querySelector(".news-list");
+    if(!items||!items.length){
+      if(!list.querySelector(".news-card")){
+        list.innerHTML="";
+        var p=document.createElement("p");
+        p.className="news-error";
+        p.textContent="Headlines unavailable just now";
+        list.appendChild(p);
+      }
+      return;
+    }
+    list.innerHTML="";
+    items.slice(0,3).forEach(function(it,i){ list.appendChild(cardEl(it, i===0)); });
+    if(sources){
+      var p=box.querySelector(".news-sources");
+      if(p){
+        p.textContent="";
+        sources.forEach(function(src,i){
+          if(i) p.appendChild(document.createTextNode(" · "));
+          var a=document.createElement("a");
+          a.href=src.home; a.target="_blank"; a.rel="noopener"; a.textContent=src.name;
+          p.appendChild(a);
+        });
+      }
+    }
+    if(home){
+      var more=box.querySelector(".more");
+      if(more){
+        more.innerHTML="";
+        var a=document.createElement("a");
+        a.href=home; a.target="_blank"; a.rel="noopener";
+        a.textContent=homeLabel||"More at source";
+        more.appendChild(a);
+      }
+    }
+  }
+
+  function loadNews(){
+    var rebel=document.getElementById("cvNewsRebel");
+    var ns=document.getElementById("cvNewsNs");
+    var hive=document.getElementById("cvNewsHive");
+    if((!rebel&&!ns&&!hive)||!window.fetch) return;
+    fetch("/.netlify/functions/news-feeds").then(function(r){return r.ok?r.json():null}).then(function(d){
+      if(!d) throw new Error("news");
+      if(rebel) renderNews(rebel, d.rebel, d.rebelHome, "More at Rebel News");
+      if(ns) renderNews(ns, d.nsnews, d.nsHome, "More at North Shore News");
+      if(hive) renderNews(hive, d.dailyhive, d.hiveHome, "More at Daily Hive");
+    }).catch(function(){
+      if(rebel) renderNews(rebel, []);
+      if(ns) renderNews(ns, []);
+      if(hive) renderNews(hive, []);
+    });
+  }
+  loadNews();
+  setInterval(function(){ loadWeather(); loadTicker(); loadNews(); }, 10*60*1000);
+})();
 </script>
 </body>
 </html>
